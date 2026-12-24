@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0d0c0b;
+  --bg-alt: #131210;
+  --ink: #eee9e0;
+  --ink-muted: #989186;
+  --ink-subtle: #6d675e;
+  --bronze: #b48b70;
+  --line: rgba(238, 233, 224, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-bronze: var(--bronze);
+  --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --font-marker: var(--font-marker), cursive;
+  --font-serif: var(--font-display-serif), Georgia, "Times New Roman", serif;
+  --font-script: var(--font-display-script), var(--font-marker), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+/* Subtle natural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0c0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #302d28;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b48b70;
+}
+
+/* Very subtle natural film finish on stills */
+.film-still {
+  filter: saturate(0.94) contrast(1.04);
+}
+
+/* Smooth GPU-composited opposite-direction archive marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.archive-track-left {
+  animation: marquee-left 58s linear infinite;
+}
+
+.archive-track-right {
+  animation: marquee-right 64s linear infinite;
+}
+
+.archive-marquee-row:hover .archive-track-left,
+.archive-marquee-row:hover .archive-track-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-track-left,
+  .archive-track-right {
+    animation: none;
+  }
 }
