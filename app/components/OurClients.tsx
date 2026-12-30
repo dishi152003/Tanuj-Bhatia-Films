@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 interface ClientPartner {
   id: string;
@@ -220,102 +223,178 @@ const CLIENTS: ClientPartner[] = [
 
 export function OurClients() {
   const prefersReducedMotion = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + CLIENTS.length) % CLIENTS.length);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % CLIENTS.length);
+  };
 
   return (
     <section
       id="clients"
       aria-label="Our Clients"
-      className="relative w-full bg-[#0a0a09] text-[#eee9e0] py-24 md:py-32 px-5 md:px-10 lg:px-14 border-t border-[#eee9e0]/8 overflow-x-clip"
+      className="scroll-mt-20 relative w-full bg-[#090807] text-[#eee9e0] py-20 md:py-28 border-t border-[#d8ab5b]/15 overflow-hidden"
     >
-      <div className="mx-auto w-full max-w-[1460px]">
-        <div className="mb-14 md:mb-16">
-          <p className="font-mono text-[9px] md:text-[10px] tracking-[0.26em] text-[#b48b70] uppercase">
-            The Partners
-          </p>
-          <h2 className="mt-2.5 font-sans text-[clamp(2rem,4vw,3.1rem)] font-light leading-[1.08] tracking-[-0.03em] text-[#f3efe6]">
-            Our Clients
+      {/* Atmospheric cinema camera, glowing studio spotlight & curved filmstrip backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none overflow-hidden"
+      >
+        <Image
+          src="/images/clients-studio-bg.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-80"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,8,7,0.92)_0%,rgba(9,8,7,0.62)_45%,rgba(9,8,7,0.38)_75%,rgba(9,8,7,0.72)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,8,7,0.45)_0%,rgba(9,8,7,0.12)_42%,rgba(9,8,7,0.88)_100%)]" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1460px] px-5 md:px-10 lg:px-14">
+        {/* Editorial Heading */}
+        <div className="max-w-2xl mb-12 md:mb-14">
+          <div className="flex items-center gap-3.5">
+            <span className="h-px w-8 bg-[#e6c16a]" />
+            <p className="font-mono text-[10px] tracking-[0.28em] text-[#e6c16a] uppercase">
+              The Partners
+            </p>
+          </div>
+
+          <h2 className="mt-3.5 text-[clamp(2.6rem,5.4vw,4.6rem)] font-light leading-[1.02] tracking-[-0.03em] text-[#f5f1e8]">
+            Our{" "}
+            <span className="font-serif italic font-normal bg-gradient-to-r from-[#f7dda0] via-[#e5b864] to-[#c99545] bg-clip-text text-transparent pr-2">
+              Clients
+            </span>
           </h2>
+
+          <p className="mt-3 text-[14.5px] md:text-[16px] font-light leading-relaxed text-[#cfc7ba]">
+            Trusted by leading organizations, institutions and brands.
+          </p>
+
+          <span
+            aria-hidden="true"
+            className="mt-5 block h-px w-16 bg-gradient-to-r from-[#e6c16a]/85 to-transparent"
+          />
         </div>
 
-        {/* Staggered 3D Entrance + Gentle Ambient Float Grid */}
-        <div
-          className="mx-auto grid w-full max-w-[960px] grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6"
-          style={{ perspective: "1000px" }}
-        >
-          {CLIENTS.map((client, idx) => (
-            <motion.div
-              key={client.id}
-              initial={
-                prefersReducedMotion
-                  ? false
-                  : { opacity: 0, y: 26, rotateX: 18, scale: 0.96 }
-              }
-              whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                delay: idx * 0.06,
-                duration: 0.65,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <motion.div
-                animate={
-                  prefersReducedMotion
-                    ? undefined
-                    : { y: [0, -5, 0] }
-                }
-                transition={
-                  prefersReducedMotion
-                    ? undefined
-                    : {
-                        duration: 4.2,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                        delay: idx * 0.45,
-                      }
-                }
-                whileHover={
-                  prefersReducedMotion
-                    ? undefined
-                    : { y: -8, scale: 1.03, transition: { duration: 0.25 } }
-                }
-                className="group relative flex aspect-[5/4] flex-col items-center justify-center overflow-hidden border border-[#eee9e0]/10 bg-[#11100e] px-4 py-5 text-center transition-colors duration-300 hover:border-[#eee9e0]/25 hover:bg-[#161411]"
-              >
-                {/* Brand-colored top accent bar */}
-                <span
-                  aria-hidden="true"
-                  style={{ backgroundColor: client.accent }}
-                  className="pointer-events-none absolute top-0 inset-x-0 h-[2px] opacity-35 transition-opacity duration-300 group-hover:opacity-100"
-                />
+        {/* 4×2 Rounded Glass Client Cards with Side Circular Arrow Controls */}
+        <div className="relative lg:px-16">
+          {/* Left Prev Arrow */}
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Highlight previous client"
+            className="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full border border-[#d8ab5b]/60 bg-[#0b0a09]/80 text-[#f3efe6] backdrop-blur-sm transition-all duration-300 hover:border-[#f2cf7e] hover:bg-[#f2cf7e] hover:text-[#0b0a09] cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
 
-                {/* Soft brand-colored ambient radial glow on hover */}
-                <span
-                  aria-hidden="true"
-                  style={{
-                    background: `radial-gradient(circle at 50% 42%, ${client.accent}24 0%, transparent 70%)`,
+          {/* Right Next Arrow */}
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Highlight next client"
+            className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full border border-[#d8ab5b]/60 bg-[#0b0a09]/80 text-[#f3efe6] backdrop-blur-sm transition-all duration-300 hover:border-[#f2cf7e] hover:bg-[#f2cf7e] hover:text-[#0b0a09] cursor-pointer"
+          >
+            <ArrowRight className="h-4 w-4" />
+          </button>
+
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
+            {CLIENTS.map((client, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <motion.button
+                  key={client.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, y: 16 }
+                  }
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    delay: idx * 0.045,
+                    duration: 0.5,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                />
+                  title={client.collaboration}
+                  className={`group relative flex min-h-[156px] md:min-h-[168px] flex-col items-center justify-center overflow-hidden rounded-xl border px-4 py-6 text-center backdrop-blur-[4px] transition-all duration-300 cursor-pointer focus:outline-none ${
+                    isActive
+                      ? "border-[#e6c16a] bg-[radial-gradient(ellipse_at_50%_0%,rgba(230,193,106,0.16)_0%,rgba(20,17,12,0.92)_62%,rgba(13,12,10,0.96)_100%)] shadow-[0_0_28px_rgba(230,193,106,0.28),inset_0_0_22px_rgba(230,193,106,0.08)]"
+                      : "border-[#eee9e0]/12 bg-[#141210]/82 hover:border-[#d8ab5b]/55 hover:bg-[#1a1713]/90"
+                  }`}
+                >
+                  {/* Top subtle champagne edge shimmer when active */}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-0 inset-x-4 h-px bg-gradient-to-r from-transparent via-[#fae6b0] to-transparent"
+                    />
+                  )}
 
-                <div className="relative z-10 transition-transform duration-300 group-hover:scale-110">
-                  {client.renderLogo()}
-                </div>
+                  <div
+                    className={`relative z-10 flex h-12 items-center justify-center transition-transform duration-300 ${
+                      isActive ? "scale-105" : "group-hover:scale-105"
+                    }`}
+                  >
+                    {client.renderLogo()}
+                  </div>
 
-                <span className="relative z-10 mt-3 text-[12px] font-medium leading-tight text-[#f3efe6]">
-                  {client.name}
-                </span>
+                  <span
+                    className={`relative z-10 mt-3.5 text-[13px] md:text-[14px] font-medium leading-tight transition-colors ${
+                      isActive
+                        ? "text-[#f8f3e8]"
+                        : "text-[#ebe5da] group-hover:text-[#f8f3e8]"
+                    }`}
+                  >
+                    {client.name}
+                  </span>
 
-                <span className="relative z-10 mt-1 font-mono text-[8px] tracking-[0.18em] text-[#8f887d] uppercase">
-                  {client.category}
-                </span>
-              </motion.div>
-            </motion.div>
-          ))}
+                  <span
+                    className={`relative z-10 mt-1.5 font-mono text-[8px] md:text-[8.5px] tracking-[0.22em] uppercase transition-colors ${
+                      isActive
+                        ? "text-[#e6c16a]"
+                        : "text-[#928a7e] group-hover:text-[#c7bfb2]"
+                    }`}
+                  >
+                    {client.category}
+                  </span>
+
+                  {/* Bottom golden dash accent pill */}
+                  <span
+                    aria-hidden="true"
+                    className={`relative z-10 mt-4 h-[1.5px] rounded-full transition-all duration-300 ${
+                      isActive
+                        ? "w-8 bg-[#f2cf7e] shadow-[0_0_8px_rgba(230,193,106,0.65)]"
+                        : "w-6 bg-[#d8ab5b]/45 group-hover:w-8 group-hover:bg-[#e6c16a]"
+                    }`}
+                  />
+                </motion.button>
+              );
+            })}
+          </div>
         </div>
 
-        <p className="mt-12 text-center font-mono text-[8px] md:text-[9px] tracking-[0.28em] text-[#6d675e] uppercase">
-          And many more stories to tell
-        </p>
+        {/* Bottom Hairline Footer Rule */}
+        <div className="mt-14 md:mt-16 flex items-center gap-5 md:gap-7">
+          <span
+            aria-hidden="true"
+            className="h-px flex-1 bg-gradient-to-r from-transparent via-[#d8ab5b]/40 to-[#d8ab5b]/45"
+          />
+          <p className="font-mono text-[9px] md:text-[9.5px] tracking-[0.28em] text-[#cbbca5] uppercase whitespace-nowrap">
+            Trusted by Industry Leaders
+          </p>
+          <span
+            aria-hidden="true"
+            className="h-px flex-1 bg-gradient-to-l from-transparent via-[#d8ab5b]/40 to-[#d8ab5b]/45"
+          />
+        </div>
       </div>
     </section>
   );

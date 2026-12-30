@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { Navbar } from "./Navbar";
 import { CinemaPolish } from "./CinemaPolish";
 import { ServicesSection } from "./ServicesSection";
+import { OurClients } from "./OurClients";
 import { ContactFooter } from "./ContactFooter";
 
 export function ServicesPageClient() {
@@ -24,7 +25,7 @@ export function ServicesPageClient() {
       <CinemaPolish />
       <Navbar />
 
-      <div className="pt-20 md:pt-24 px-5 md:px-10 lg:px-14">
+      <div className="pt-20 md:pt-24 pb-3 px-5 md:px-10 lg:px-14">
         <div className="mx-auto w-full max-w-[1460px]">
           <Link
             href="/"
@@ -37,6 +38,8 @@ export function ServicesPageClient() {
       </div>
 
       <ServicesSection onOpenInquiry={handleOpenInquiry} />
+
+      <OurClients />
 
       <ContactFooter
         inquiryOpen={inquiryOpen}

@@ -3,56 +3,121 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Trophy,
+  Star,
+  Clapperboard,
+  Play,
+} from "lucide-react";
 import { ARCHIVE_PHOTOS, type ArchivePhoto } from "../data/archive";
+
+function FilmReelIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="6.6" r="1.45" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="17.4" r="1.45" fill="currentColor" stroke="none" />
+      <circle cx="6.6" cy="12" r="1.45" fill="currentColor" stroke="none" />
+      <circle cx="17.4" cy="12" r="1.45" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 type TimelineKey = "all" | "2024" | "2025" | "2026" | "archive";
 
 interface TimelineStep {
   key: TimelineKey;
-  label: string;
-  title: string;
+  heading: string;
+  subtitle: string;
   summary: string;
+  icon: "trophy" | "star" | "clapperboard" | "reel" | "play";
   match: (p: ArchivePhoto) => boolean;
 }
 
 const TIMELINE_STEPS: TimelineStep[] = [
   {
     key: "all",
-    label: "All",
-    title: "2020 — 2026",
-    summary: "Complete visual chronicle of awards, 75 Years of NDA, campaigns & behind-the-scenes frames.",
+    heading: "2020 — 2026",
+    subtitle: "ALL",
+    summary:
+      "Complete visual chronicle of awards, 75 Years of NDA, campaigns & behind-the-scenes frames.",
+    icon: "trophy",
     match: () => true,
   },
   {
     key: "2024",
-    label: "2024",
-    title: "National Award & NDA",
-    summary: "72nd National Film Awards Silver Lotus (Best Editing), DPIFF 2024 Trophy & Sudan Block production.",
+    heading: "2024",
+    subtitle: "National Award & NDA",
+    summary:
+      "72nd National Film Awards Silver Lotus (Best Editing), DPIFF 2024 Trophy & Sudan Block production.",
+    icon: "star",
     match: (p) => p.year === "2024",
   },
   {
     key: "2025",
-    label: "2025",
-    title: "Keynotes & Honours",
-    summary: "Leadership Talk Series keynote (“A Middle Class Dream”), university honours & stage felicitations.",
+    heading: "2025",
+    subtitle: "Keynotes & Honours",
+    summary:
+      "Leadership Talk Series keynote (“A Middle Class Dream”), university honours & stage felicitations.",
+    icon: "clapperboard",
     match: (p) => p.year === "2025",
   },
   {
     key: "2026",
-    label: "2026",
-    title: "MIFF & Festival Run",
-    summary: "19th Mumbai International Film Festival National Competition & Mumba IFF 2026 Official Selection.",
+    heading: "2026",
+    subtitle: "MIFF & Festival Run",
+    summary:
+      "19th Mumbai International Film Festival National Competition & Mumba IFF 2026 Official Selection.",
+    icon: "reel",
     match: (p) => p.year === "2026",
   },
   {
     key: "archive",
-    label: "On Set",
-    title: "Sets, Press & Shows",
-    summary: "Shoot days with Anil Kumble & Indian Army units, festival wins, campaign slates & series posters.",
+    heading: "ON-SET",
+    subtitle: "Sets, Press & Shows",
+    summary:
+      "Shoot days with Anil Kumble & Indian Army units, festival wins, campaign slates & series posters.",
+    icon: "play",
     match: (p) => !p.year,
   },
 ];
+
+function MilestoneIcon({
+  icon,
+  active,
+}: {
+  icon: TimelineStep["icon"];
+  active: boolean;
+}) {
+  const cls = `h-4 w-4 md:h-[19px] md:w-[19px] transition-transform duration-300 ${
+    active ? "scale-105" : ""
+  }`;
+  switch (icon) {
+    case "trophy":
+      return <Trophy className={cls} strokeWidth={1.7} fill={active ? "currentColor" : "none"} />;
+    case "star":
+      return <Star className={cls} strokeWidth={1.65} />;
+    case "clapperboard":
+      return <Clapperboard className={cls} strokeWidth={1.65} />;
+    case "reel":
+      return <FilmReelIcon className={cls} />;
+    case "play":
+      return <Play className={`${cls} ml-0.5`} strokeWidth={1.65} />;
+  }
+}
 
 export function AchievementsArchive() {
   const [activeKey, setActiveKey] = useState<TimelineKey>("all");
@@ -158,99 +223,172 @@ export function AchievementsArchive() {
     <section
       id="archive"
       aria-label="Milestones and Archive Timeline"
-      className="relative w-full bg-[#0d0c0b] text-[#eee9e0] py-20 md:py-28 border-t border-[#eee9e0]/8 overflow-x-clip"
+      className="relative w-full bg-[#0b0a09] text-[#eee9e0] pb-20 md:pb-28 border-t border-[#d8ab5b]/15 overflow-x-clip"
     >
-      <div className="mx-auto w-full max-w-[1460px] px-5 md:px-10 lg:px-14">
-        {/* Top editorial row */}
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between pb-8">
-          <div>
-            <p className="font-mono text-[10px] tracking-[0.26em] text-[#b48b70] uppercase">
-              Milestones &amp; Archive
-            </p>
-            <h2 className="mt-3 font-sans text-[clamp(2rem,4vw,3.3rem)] font-light leading-[1.08] tracking-[-0.03em] text-[#f3efe6]">
-              Awards, NDA &amp; Behind the Lens
-            </h2>
-          </div>
-
-          <p className="font-mono text-[10px] tracking-[0.2em] text-[#989186] uppercase tabular-nums shrink-0">
-            {filteredPhotos.length} / {ARCHIVE_PHOTOS.length} Frames
-          </p>
+      {/* Atmospheric Cinema Lens & Filmstrip Header Area */}
+      <div className="relative w-full overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[440px] md:h-[490px] select-none overflow-hidden"
+        >
+          <Image
+            src="/images/milestones-lens-bg.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-[100%_42%] opacity-92"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,#0b0a09_0%,#0b0a09_26%,rgba(11,10,9,0.68)_46%,rgba(11,10,9,0.16)_72%,rgba(11,10,9,0.35)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,10,9,0.28)_0%,rgba(11,10,9,0.08)_46%,#0b0a09_96%)]" />
         </div>
 
-        {/* Interactive Horizontal Timeline */}
-        <div className="relative pt-4 pb-8 border-t border-[#eee9e0]/10">
-          {/* Connecting baseline rail on desktop */}
-          <div
-            aria-hidden="true"
-            className="hidden md:block absolute top-[24px] inset-x-0 h-[1px] bg-[#eee9e0]/12"
-          />
-
-          <div className="relative grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
-            {TIMELINE_STEPS.map((step) => {
-              const count = ARCHIVE_PHOTOS.filter(step.match).length;
-              const isActive = step.key === activeKey;
-              return (
-                <button
-                  key={step.key}
-                  type="button"
-                  onClick={() => {
-                    setActiveKey(step.key);
-                    setActiveIdx(null);
-                  }}
-                  className="group flex flex-col items-start text-left cursor-pointer focus:outline-none"
-                >
-                  <div className="flex items-center gap-2.5 md:mb-3.5">
-                    <span
-                      className={`relative z-10 h-2.5 w-2.5 rounded-full border transition-all duration-300 ${
-                        isActive
-                          ? "border-[#e6c16a] bg-[#e6c16a] scale-125 shadow-[0_0_12px_rgba(230,193,106,0.55)]"
-                          : "border-[#eee9e0]/35 bg-[#0d0c0b] group-hover:border-[#b48b70]"
-                      }`}
-                    />
-                    <span
-                      className={`font-mono text-[11px] tracking-[0.2em] uppercase transition-colors ${
-                        isActive
-                          ? "text-[#e6c16a]"
-                          : "text-[#989186] group-hover:text-[#f3efe6]"
-                      }`}
-                    >
-                      {step.label}
-                    </span>
-                    <span className="font-mono text-[9px] text-[#6d675e] tabular-nums">
-                      ({count})
-                    </span>
-                  </div>
-
-                  <span
-                    className={`mt-1.5 md:mt-0 text-[13px] font-medium transition-colors ${
-                      isActive
-                        ? "text-[#f3efe6]"
-                        : "text-[#a8a196] group-hover:text-[#eee9e0]"
-                    }`}
-                  >
-                    {step.title}
-                  </span>
-                </button>
-              );
-            })}
+        <div className="relative z-10 mx-auto w-full max-w-[1460px] px-5 md:px-10 lg:px-14 pt-16 md:pt-24 pb-8">
+          {/* Editorial Title Lockup */}
+          <div className="max-w-2xl pb-12 md:pb-14">
+            <div className="flex items-center gap-3.5">
+              <span className="h-px w-8 bg-[#e6c16a]" />
+              <p className="font-mono text-[10px] tracking-[0.28em] text-[#e6c16a] uppercase">
+                Milestones &amp; Archive
+              </p>
+            </div>
+            <h2 className="mt-4 font-sans text-[clamp(2.3rem,5vw,4.35rem)] font-medium leading-[1.02] tracking-[-0.03em] text-[#f5f1e8]">
+              Awards, NDA &amp;
+              <span className="block mt-1">
+                <span className="font-serif italic font-normal bg-gradient-to-r from-[#f7dda0] via-[#e5b864] to-[#c99545] bg-clip-text text-transparent pr-2">
+                  Behind
+                </span>{" "}
+                <span className="font-serif font-normal text-[#f5f1e8]">
+                  the Lens
+                </span>
+              </span>
+            </h2>
+            <p className="mt-4 text-[14.5px] md:text-[16px] font-light leading-relaxed text-[#c5bdb0]">
+              A journey of recognition, creativity and unforgettable moments.
+            </p>
           </div>
 
-          {/* Active timeline era description */}
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={activeStep.key}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.25 }}
-              className="mt-6 border-t border-[#eee9e0]/8 pt-5 max-w-2xl text-[13px] md:text-[14px] font-light leading-relaxed text-[#a8a196]"
+          {/* Horizontal Gold-Line Milestone Timeline with Circular Icon Nodes & Cards */}
+          <div className="relative pt-1">
+            {/* Continuous horizontal golden hairline running through the center of all 5 icons */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block pointer-events-none absolute top-[26px] inset-x-0 h-px bg-gradient-to-r from-transparent via-[#e6c16a]/65 to-transparent"
+            />
+
+            <div
+              role="tablist"
+              aria-label="Filter archive by milestone"
+              className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5 items-stretch"
             >
-              <span className="font-mono text-[10px] tracking-[0.18em] text-[#b48b70] uppercase mr-2.5">
-                {activeStep.title}
-              </span>
-              {activeStep.summary}
-            </motion.p>
-          </AnimatePresence>
+              {TIMELINE_STEPS.map((step) => {
+                const count = ARCHIVE_PHOTOS.filter(step.match).length;
+                const isActive = step.key === activeKey;
+                return (
+                  <button
+                    key={step.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      setActiveKey(step.key);
+                      setActiveIdx(null);
+                    }}
+                    className="group relative flex flex-col items-center cursor-pointer focus:outline-none"
+                  >
+                    {/* Floating Circular Icon Badge overlapping the card top border */}
+                    <span
+                      className={`relative z-20 flex h-12 w-12 items-center justify-center rounded-full border transition-all duration-300 -mb-6 ${
+                        isActive
+                          ? "border-[#f2cf7e] bg-[radial-gradient(circle,rgba(230,193,106,0.34)_0%,rgba(19,15,10,0.98)_76%)] text-[#fae5ad] shadow-[0_0_24px_rgba(230,193,106,0.45)] scale-105"
+                          : "border-[#d8ab5b]/48 bg-[#0e0c0a] text-[#d8ab5b] group-hover:border-[#e6c16a] group-hover:text-[#f5d890] group-hover:shadow-[0_0_16px_rgba(230,193,106,0.22)]"
+                      }`}
+                    >
+                      <MilestoneIcon icon={step.icon} active={isActive} />
+                    </span>
+
+                    {/* Rounded Milestone Card */}
+                    <div
+                      className={`relative flex w-full flex-1 flex-col items-center justify-center rounded-xl border px-4 pt-10 pb-5 text-center transition-all duration-300 min-h-[126px] ${
+                        isActive
+                          ? "border-[#e6c16a] bg-[radial-gradient(ellipse_at_50%_0%,rgba(230,193,106,0.16)_0%,rgba(21,17,12,0.95)_62%,rgba(12,11,9,0.98)_100%)] shadow-[0_0_28px_rgba(230,193,106,0.22),inset_0_0_22px_rgba(230,193,106,0.06)]"
+                          : "border-[#eee9e0]/12 bg-[#12110f]/86 backdrop-blur-[2px] group-hover:border-[#d8ab5b]/45 group-hover:bg-[#171512]/94"
+                      }`}
+                    >
+                      {/* Subtle frame count corner badge */}
+                      <span
+                        className={`absolute top-2.5 right-3 font-mono text-[8.5px] tracking-[0.12em] tabular-nums transition-colors ${
+                          isActive
+                            ? "text-[#e6c16a]/90"
+                            : "text-[#6d675e] group-hover:text-[#a8a196]"
+                        }`}
+                      >
+                        {count}
+                      </span>
+
+                      <span
+                        className={`font-sans text-[18px] md:text-[19.5px] font-semibold tracking-[-0.015em] tabular-nums transition-colors ${
+                          isActive
+                            ? "text-[#f8f3e8]"
+                            : "text-[#e8e2d8] group-hover:text-[#f8f3e8]"
+                        }`}
+                      >
+                        {step.heading}
+                      </span>
+
+                      <span
+                        className={`mt-1.5 text-[11.5px] md:text-[12px] leading-snug transition-colors ${
+                          isActive
+                            ? "font-mono text-[10px] tracking-[0.18em] text-[#e6c16a] uppercase"
+                            : "font-light text-[#a8a196] group-hover:text-[#d5cdc0]"
+                        }`}
+                      >
+                        {step.subtitle}
+                      </span>
+
+                      {/* Subtle gold underline pill inside bottom of each card */}
+                      <span
+                        aria-hidden="true"
+                        className={`mt-4 h-[1.5px] rounded-full transition-all duration-300 ${
+                          isActive
+                            ? "w-8 bg-[#f2cf7e] shadow-[0_0_8px_rgba(230,193,106,0.65)]"
+                            : "w-6 bg-[#d8ab5b]/50 group-hover:w-8 group-hover:bg-[#e6c16a]"
+                        }`}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Active milestone caption bar */}
+          <div className="mt-9 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeStep.key}
+                initial={{ opacity: 0, y: 5 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.22 }}
+                className="flex items-start sm:items-center gap-3.5 max-w-3xl"
+              >
+                <span
+                  aria-hidden="true"
+                  className="mt-0.5 sm:mt-0 h-4 w-[2px] shrink-0 bg-[#e6c16a]"
+                />
+                <p className="text-[13px] md:text-[14px] font-light leading-relaxed text-[#c5bdb0]">
+                  <span className="font-mono text-[11px] tracking-[0.14em] text-[#e6c16a] tabular-nums mr-3">
+                    {activeStep.heading}
+                  </span>
+                  {activeStep.summary}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+
+            <span className="font-mono text-[9px] tracking-[0.2em] text-[#7c756b] uppercase tabular-nums shrink-0 pl-4 sm:pl-0">
+              {filteredPhotos.length} / {ARCHIVE_PHOTOS.length} Frames
+            </span>
+          </div>
         </div>
       </div>
 
@@ -313,8 +451,7 @@ export function AchievementsArchive() {
       </div>
 
       <p className="mt-7 text-center font-mono text-[9px] tracking-[0.2em] text-[#6d675e] uppercase">
-        All {filteredPhotos.length} frames streaming · Hover any row to pause ·
-        Click any frame to inspect
+        Hover any row to pause · Click any frame to inspect
       </p>
 
       {/* Fullscreen Lightbox */}

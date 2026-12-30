@@ -20,11 +20,11 @@ export function AboutPageClient() {
   }, []);
 
   return (
-    <main className="relative min-h-screen w-full bg-[#131210] text-[#eee9e0]">
+    <main className="relative min-h-screen w-full bg-[#0d0c0b] text-[#eee9e0]">
       <CinemaPolish />
       <Navbar />
 
-      <div className="pt-20 md:pt-24 px-5 md:px-10 lg:px-14">
+      <div className="pt-20 md:pt-24 pb-3 px-5 md:px-10 lg:px-14 border-b border-[#eee9e0]/8">
         <div className="mx-auto w-full max-w-[1460px]">
           <Link
             href="/"
@@ -36,7 +36,7 @@ export function AboutPageClient() {
         </div>
       </div>
 
-      <StudioManifesto />
+      <StudioManifesto onOpenInquiry={handleOpenInquiry} />
 
       <ContactFooter
         inquiryOpen={inquiryOpen}

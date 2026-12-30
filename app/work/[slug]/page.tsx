@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
-  ExternalLink,
   SlidersHorizontal,
 } from "lucide-react";
 import { FILM_PROJECTS } from "../../data/studio";
@@ -89,15 +88,6 @@ export default async function FilmDetailPage({
               {film.index} / {String(FILM_PROJECTS.length).padStart(2, "0")} ·{" "}
               {film.take}
             </span>
-            <a
-              href={film.driveViewUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono text-[9px] tracking-[0.18em] text-[#b48b70] uppercase hover:text-[#e6c16a] transition-colors"
-            >
-              <span>Open on Drive</span>
-              <ExternalLink className="h-3 w-3" />
-            </a>
           </div>
         </div>
 

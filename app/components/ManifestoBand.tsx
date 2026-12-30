@@ -197,7 +197,7 @@ export function ManifestoBand() {
           >
             <CinemaPill
               src="/images/drive/army.jpg"
-              alt="Army film frame"
+              alt="The Brave Gorkha film frame"
               index={4}
               progress={smoothProgress}
               reducedMotion={prefersReducedMotion}

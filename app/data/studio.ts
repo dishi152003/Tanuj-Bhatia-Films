@@ -16,6 +16,8 @@ export interface FilmProject {
   title: string;
   category: Exclude<ProjectCategory, "All">;
   categoryLabel: string;
+  /** Optional series grouping label (e.g. "White Coat Legends") */
+  series?: string;
   year: string;
   image: string;
   /** Optional custom description */
@@ -43,14 +45,11 @@ export interface SocialLink {
   href: string;
 }
 
-/** Add real Instagram, YouTube, IMDb, LinkedIn or WhatsApp links here to display them in the footer. */
+/** Official social channels displayed in the footer and returned by the backend API. */
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: "Drive Films", href: DRIVE_FOLDER_URL },
-  // { label: "Instagram", href: "https://instagram.com/yourhandle" },
-  // { label: "YouTube", href: "https://youtube.com/@yourchannel" },
-  // { label: "IMDb", href: "https://www.imdb.com/name/yourid/" },
-  // { label: "LinkedIn", href: "https://www.linkedin.com/company/yourcompany/" },
-  // { label: "WhatsApp", href: "https://wa.me/91XXXXXXXXXX" },
+  { label: "YouTube", href: "https://www.youtube.com/user/tjchocolate" },
+  { label: "Instagram", href: "https://www.instagram.com/tanujbhatia_" },
+  { label: "Facebook", href: "https://facebook.com/tanujbhatia1" },
 ];
 
 const makeDriveFilm = (
@@ -65,19 +64,19 @@ export const FILM_PROJECTS: FilmProject[] = [
   makeDriveFilm({
     id: "army",
     driveId: "1UpK8AhFFTpBeiKPdfROHNPtHzqi2EmqX",
-    fileName: "ARMY.mp4",
+    fileName: "THE BRAVE GORKHA.mp4",
     fileSize: "147 MB",
     index: "01",
     take: "TK.01",
-    title: "Army",
+    title: "The Brave Gorkha",
     category: "Documentary",
     categoryLabel: "NON-FICTION FILM",
     year: "2026",
     image: "/images/drive/army.jpg",
     summary:
-      "Film reel from the Tanuj Bhatia Films Drive showcase (ARMY.mp4). Stream directly inside the frame.",
+      "The Brave Gorkha from the Tanuj Bhatia Films showcase. Stream directly inside the frame.",
     credits: [
-      { label: "Source", value: "ARMY.mp4" },
+      { label: "Source", value: "THE BRAVE GORKHA.mp4" },
       { label: "Format", value: "MP4 · 147 MB" },
       { label: "Category", value: "Documentary" },
       { label: "Production", value: "Tanuj Bhatia Films" },
@@ -86,7 +85,7 @@ export const FILM_PROJECTS: FilmProject[] = [
   makeDriveFilm({
     id: "nda",
     driveId: "1gnH6_amFVujfve41gktToyOoUiSA4yEW",
-    fileName: "NDA.mp4",
+    fileName: "75 YEARS OF NDA.mp4",
     fileSize: "101 MB",
     index: "02",
     take: "TK.02",
@@ -138,7 +137,7 @@ export const FILM_PROJECTS: FilmProject[] = [
     year: "2026",
     image: "/images/drive/puqaar.jpg",
     summary:
-      "Puqaar from the Tanuj Bhatia Films Drive showcase (PUQAAR.mp4). Click play to watch the full cut.",
+      "Puqaar from the Tanuj Bhatia Films showcase. Click play to watch the full cut.",
     credits: [
       { label: "Source", value: "PUQAAR.mp4" },
       { label: "Format", value: "MP4 · 80 MB" },
@@ -149,19 +148,19 @@ export const FILM_PROJECTS: FilmProject[] = [
   makeDriveFilm({
     id: "police",
     driveId: "1PCSCxzqZvLvRjfv7-X8XbwTj6lkx5LM3",
-    fileName: "Police.mp4",
+    fileName: "TARANG, PUNE POLICE.mp4",
     fileSize: "30 MB",
     index: "05",
     take: "TK.05",
-    title: "Police",
+    title: "Tarang, Pune Police",
     category: "Commercial",
     categoryLabel: "CAMPAIGN FILM",
     year: "2026",
     image: "/images/drive/police.jpg",
     summary:
-      "Police campaign film from the Tanuj Bhatia Films Drive showcase (Police.mp4).",
+      "Tarang, Pune Police campaign film from the Tanuj Bhatia Films showcase.",
     credits: [
-      { label: "Source", value: "Police.mp4" },
+      { label: "Source", value: "TARANG, PUNE POLICE.mp4" },
       { label: "Format", value: "MP4 · 30 MB" },
       { label: "Category", value: "Commercial" },
       { label: "Production", value: "Tanuj Bhatia Films" },
@@ -170,104 +169,20 @@ export const FILM_PROJECTS: FilmProject[] = [
   makeDriveFilm({
     id: "hdfc",
     driveId: "1FOUmj1m9x_1YnfQ0av1928aK-6GK9pGR",
-    fileName: "HDFC.mp4",
+    fileName: "DABBAWALAS, HDFC LIFE.mp4",
     fileSize: "40 MB",
     index: "06",
     take: "TK.06",
-    title: "HDFC",
+    title: "Dabbawalas, HDFC Life",
     category: "Commercial",
     categoryLabel: "COMMERCIAL CAMPAIGN",
     year: "2026",
     image: "/images/work-hdfc.jpg",
     summary:
-      "HDFC film from the Tanuj Bhatia Films Drive showcase (HDFC.mp4). Click play to stream the video.",
+      "Dabbawalas, HDFC Life campaign film from the Tanuj Bhatia Films showcase. Click play to stream the video.",
     credits: [
-      { label: "Source", value: "HDFC.mp4" },
+      { label: "Source", value: "DABBAWALAS, HDFC LIFE.mp4" },
       { label: "Format", value: "MP4 · 40 MB" },
-      { label: "Category", value: "Commercial" },
-      { label: "Production", value: "Tanuj Bhatia Films" },
-    ],
-  }),
-  makeDriveFilm({
-    id: "dr-d",
-    driveId: "1L2_krgXXiHCIT6JoXoqWCQdQN1LMYYtx",
-    fileName: "Dr D.mp4",
-    fileSize: "280 MB",
-    index: "07",
-    take: "TK.07",
-    title: "Dr D",
-    category: "Commercial",
-    categoryLabel: "FILM SHOWCASE",
-    year: "2026",
-    image: "/images/drive/dr-d.jpg",
-    summary:
-      "Dr D from the Tanuj Bhatia Films Drive showcase (Dr D.mp4). Click play to watch inline.",
-    credits: [
-      { label: "Source", value: "Dr D.mp4" },
-      { label: "Format", value: "MP4 · 280 MB" },
-      { label: "Category", value: "Commercial" },
-      { label: "Production", value: "Tanuj Bhatia Films" },
-    ],
-  }),
-  makeDriveFilm({
-    id: "dr-h",
-    driveId: "1FuGeCbqYy9B1YqdHSJGUHpoMYtWgNJER",
-    fileName: "DR H.mp4",
-    fileSize: "123 MB",
-    index: "08",
-    take: "TK.08",
-    title: "Dr H",
-    category: "Commercial",
-    categoryLabel: "FILM SHOWCASE",
-    year: "2026",
-    image: "/images/drive/dr-h.jpg",
-    summary:
-      "Dr H from the Tanuj Bhatia Films Drive showcase (DR H.mp4). Click play to watch inline.",
-    credits: [
-      { label: "Source", value: "DR H.mp4" },
-      { label: "Format", value: "MP4 · 123 MB" },
-      { label: "Category", value: "Commercial" },
-      { label: "Production", value: "Tanuj Bhatia Films" },
-    ],
-  }),
-  makeDriveFilm({
-    id: "dr-s",
-    driveId: "1ao-WL5269Nj_4IKIegPqR_jJeNyKhgSb",
-    fileName: "DR S.mp4",
-    fileSize: "116 MB",
-    index: "09",
-    take: "TK.09",
-    title: "Dr S",
-    category: "Commercial",
-    categoryLabel: "FILM SHOWCASE",
-    year: "2026",
-    image: "/images/drive/dr-s.jpg",
-    summary:
-      "Dr S from the Tanuj Bhatia Films Drive showcase (DR S.mp4). Click play to watch inline.",
-    credits: [
-      { label: "Source", value: "DR S.mp4" },
-      { label: "Format", value: "MP4 · 116 MB" },
-      { label: "Category", value: "Commercial" },
-      { label: "Production", value: "Tanuj Bhatia Films" },
-    ],
-  }),
-  makeDriveFilm({
-    id: "dr-ss",
-    driveId: "17PB3Be_kUbR7lzzKOJ-RfSQ0c_ljpwqM",
-    fileName: "Dr SS.mp4",
-    fileSize: "71 MB",
-    index: "10",
-    take: "TK.10",
-    title: "Dr SS",
-    category: "Commercial",
-    categoryLabel: "FILM SHOWCASE",
-    year: "2026",
-    image: "/images/drive/dr-ss.jpg",
-    summary:
-      "Dr SS from the Tanuj Bhatia Films Drive showcase (Dr SS.mp4). Click play to watch inline.",
-    credits: [
-      { label: "Source", value: "Dr SS.mp4" },
-      { label: "Format", value: "MP4 · 71 MB" },
       { label: "Category", value: "Commercial" },
       { label: "Production", value: "Tanuj Bhatia Films" },
     ],
@@ -275,21 +190,110 @@ export const FILM_PROJECTS: FilmProject[] = [
   makeDriveFilm({
     id: "wcl",
     driveId: "1BZCsznL6XY_cWn7_2CFN6hRxu-_NOOvX",
-    fileName: "Wcl.mp4",
+    fileName: "WHITE COAT LEGENDS.mp4",
     fileSize: "107 MB",
-    index: "11",
-    take: "TK.11",
-    title: "WCL",
+    index: "07",
+    take: "TK.07",
+    title: "White Coat Legends",
     category: "Commercial",
-    categoryLabel: "FILM SHOWCASE",
+    categoryLabel: "SERIES · FEATURE SHOWCASE",
+    series: "White Coat Legends",
     year: "2026",
     image: "/images/drive/wcl.jpg",
     summary:
-      "WCL film from the Tanuj Bhatia Films Drive showcase (Wcl.mp4). Click play to watch inline.",
+      "Lead showcase film from the White Coat Legends series (WHITE COAT LEGENDS.mp4). Click play to stream inline.",
     credits: [
-      { label: "Source", value: "Wcl.mp4" },
+      { label: "Series", value: "White Coat Legends" },
+      { label: "Part", value: "Main Showcase" },
       { label: "Format", value: "MP4 · 107 MB" },
-      { label: "Category", value: "Commercial" },
+      { label: "Production", value: "Tanuj Bhatia Films" },
+    ],
+  }),
+  makeDriveFilm({
+    id: "dr-d",
+    driveId: "1L2_krgXXiHCIT6JoXoqWCQdQN1LMYYtx",
+    fileName: "WHITE COAT LEGENDS.mp4",
+    fileSize: "280 MB",
+    index: "08",
+    take: "TK.08",
+    title: "White Coat Legends — Ep. 01 (Dr D)",
+    category: "Commercial",
+    categoryLabel: "SERIES · EPISODE 01",
+    series: "White Coat Legends",
+    year: "2026",
+    image: "/images/drive/dr-d.jpg",
+    summary:
+      "Episode 01 of the White Coat Legends series (Dr D · WHITE COAT LEGENDS.mp4). Click play to watch inline.",
+    credits: [
+      { label: "Series", value: "White Coat Legends" },
+      { label: "Episode", value: "Ep. 01 · Dr D" },
+      { label: "Format", value: "MP4 · 280 MB" },
+      { label: "Production", value: "Tanuj Bhatia Films" },
+    ],
+  }),
+  makeDriveFilm({
+    id: "dr-h",
+    driveId: "1FuGeCbqYy9B1YqdHSJGUHpoMYtWgNJER",
+    fileName: "WHITE COAT LEGENDS.mp4",
+    fileSize: "123 MB",
+    index: "09",
+    take: "TK.09",
+    title: "White Coat Legends — Ep. 02 (Dr H)",
+    category: "Commercial",
+    categoryLabel: "SERIES · EPISODE 02",
+    series: "White Coat Legends",
+    year: "2026",
+    image: "/images/drive/dr-h.jpg",
+    summary:
+      "Episode 02 of the White Coat Legends series (Dr H · WHITE COAT LEGENDS.mp4). Click play to watch inline.",
+    credits: [
+      { label: "Series", value: "White Coat Legends" },
+      { label: "Episode", value: "Ep. 02 · Dr H" },
+      { label: "Format", value: "MP4 · 123 MB" },
+      { label: "Production", value: "Tanuj Bhatia Films" },
+    ],
+  }),
+  makeDriveFilm({
+    id: "dr-s",
+    driveId: "1ao-WL5269Nj_4IKIegPqR_jJeNyKhgSb",
+    fileName: "WHITE COAT LEGENDS.mp4",
+    fileSize: "116 MB",
+    index: "10",
+    take: "TK.10",
+    title: "White Coat Legends — Ep. 03 (Dr S)",
+    category: "Commercial",
+    categoryLabel: "SERIES · EPISODE 03",
+    series: "White Coat Legends",
+    year: "2026",
+    image: "/images/drive/dr-s.jpg",
+    summary:
+      "Episode 03 of the White Coat Legends series (Dr S · WHITE COAT LEGENDS.mp4). Click play to watch inline.",
+    credits: [
+      { label: "Series", value: "White Coat Legends" },
+      { label: "Episode", value: "Ep. 03 · Dr S" },
+      { label: "Format", value: "MP4 · 116 MB" },
+      { label: "Production", value: "Tanuj Bhatia Films" },
+    ],
+  }),
+  makeDriveFilm({
+    id: "dr-ss",
+    driveId: "17PB3Be_kUbR7lzzKOJ-RfSQ0c_ljpwqM",
+    fileName: "WHITE COAT LEGENDS.mp4",
+    fileSize: "71 MB",
+    index: "11",
+    take: "TK.11",
+    title: "White Coat Legends — Ep. 04 (Dr SS)",
+    category: "Commercial",
+    categoryLabel: "SERIES · EPISODE 04",
+    series: "White Coat Legends",
+    year: "2026",
+    image: "/images/drive/dr-ss.jpg",
+    summary:
+      "Episode 04 of the White Coat Legends series (Dr SS · WHITE COAT LEGENDS.mp4). Click play to watch inline.",
+    credits: [
+      { label: "Series", value: "White Coat Legends" },
+      { label: "Episode", value: "Ep. 04 · Dr SS" },
+      { label: "Format", value: "MP4 · 71 MB" },
       { label: "Production", value: "Tanuj Bhatia Films" },
     ],
   }),
@@ -306,7 +310,7 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Archival integration & narration",
       "Festival & OTT master delivery",
     ],
-    examples: ["75 Years of NDA", "Operation Maa", "Army"],
+    examples: ["75 Years of NDA", "Operation Maa", "The Brave Gorkha"],
   },
   {
     title: "Commercials & Brand Films",
@@ -318,7 +322,7 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Full production & camera unit",
       "Hero film + social cutdowns",
     ],
-    examples: ["HDFC", "Police", "WCL"],
+    examples: ["Dabbawalas, HDFC Life", "Tarang, Pune Police", "White Coat Legends"],
   },
   {
     title: "Series & Long-Form",

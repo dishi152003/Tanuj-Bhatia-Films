@@ -24,6 +24,38 @@ export async function POST(request: Request) {
       );
     }
 
+    // Forward to standalone backend API (SQLite storage + optional email) when BACKEND_URL is set
+    const backendUrl = process.env.BACKEND_URL?.replace(/\/$/, "");
+    if (backendUrl) {
+      try {
+        const backendRes = await fetch(`${backendUrl}/api/inquiries`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            format: body.format,
+            timeline: body.timeline,
+            scale: body.scale,
+            subject: body.subject,
+            message,
+          }),
+        });
+        const data = (await backendRes.json()) as {
+          ok?: boolean;
+          id?: number;
+          stored?: boolean;
+          delivered?: boolean;
+          reason?: string;
+          error?: string;
+        };
+
+        return NextResponse.json(data, { status: backendRes.status });
+      } catch {
+        // Fall through to direct Resend / mailto fallback if backend is offline
+      }
+    }
+
     const to = "productioncontact@tanujbhatiafilms.com";
     const subjectLine = body.subject || `New ${body.format || "Project"} Inquiry — ${name}`;
     const text = [

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { X, ArrowRight, ExternalLink, Play } from "lucide-react";
+import { X, ArrowRight, Play } from "lucide-react";
 import {
   FILM_PROJECTS,
   type FilmProject,
@@ -19,6 +19,31 @@ const CATEGORIES: ProjectCategory[] = [
   "Documentary",
   "Commercial",
   "Short Film",
+];
+
+const SHOWCASE_STATS = [
+  {
+    value: "2020",
+    label: "Year Founded",
+    note: "Mumbai & Delhi",
+  },
+  {
+    value: "72",
+    sup: "nd",
+    suffix: " NFA",
+    label: "National Film Award",
+    note: "Silver Lotus · Best Editing",
+  },
+  {
+    value: String(FILM_PROJECTS.length),
+    label: "Showcase Films",
+    note: "Docs · Commercials · Shorts",
+  },
+  {
+    value: "6+",
+    label: "Broadcast & OTT",
+    note: "Netflix · Prime · Zee5 · JioHotstar",
+  },
 ];
 
 function FocusReticle({ className = "" }: { className?: string }) {
@@ -278,58 +303,186 @@ export function SelectedWork({ onOpenInquiry }: SelectedWorkProps) {
     setSelectedFilm(FILM_PROJECTS[(idx + 1) % FILM_PROJECTS.length]);
   };
 
-  // Chunk into asymmetric editorial pairs for the "All" view (plus final spotlight)
+  // Separate standalone films from the White Coat Legends series for clean editorial placement
+  const standaloneFilms = filtered.filter(
+    (p) => p.series !== "White Coat Legends"
+  );
+  const wclFilms = filtered.filter((p) => p.series === "White Coat Legends");
+  const wclLead = wclFilms[0];
+  const wclEpisodes = wclFilms.slice(1);
+
+  // Chunk standalone films into balanced asymmetric editorial pairs
   const pairs: FilmProject[][] = [];
-  for (let i = 0; i < filtered.length; i += 2) {
-    pairs.push(filtered.slice(i, i + 2));
+  for (let i = 0; i < standaloneFilms.length; i += 2) {
+    pairs.push(standaloneFilms.slice(i, i + 2));
   }
 
   return (
     <section
       id="work"
-      className="relative w-full bg-[#0d0c0b] py-20 md:py-32 px-5 md:px-10 lg:px-14"
+      className="relative w-full bg-[#0d0c0b] pb-16 md:pb-24 overflow-x-clip"
     >
-      <div className="mx-auto w-full max-w-[1460px]">
-        {/* Quiet top bar: filter links */}
-        <div className="mb-14 md:mb-20 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between border-b border-[#eee9e0]/10 pb-6">
-          <div className="flex items-baseline gap-4">
-            <h2 className="font-mono text-[10px] tracking-[0.26em] text-[#989186] uppercase">
-              Selected Work
-            </h2>
-            <span className="font-mono text-[9px] tracking-[0.18em] text-[#6d675e] tabular-nums">
-              {filtered.length} {filtered.length === 1 ? "FILM" : "FILMS"}
-            </span>
+      {/* Monumental Cinematic Selected Work Banner */}
+      <div className="relative w-full overflow-hidden border-y border-[#d8ab5b]/18 bg-[#070605]">
+        {/* Atmospheric film-reel backdrop cropped from the studio's existing cinema artwork */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 select-none overflow-hidden"
+        >
+          <div className="absolute -top-24 right-[-6%] h-[135%] w-[62%] opacity-[0.42]">
+            <Image
+              src="/images/footer-cinema-bg.jpg"
+              alt=""
+              fill
+              sizes="65vw"
+              className="object-cover object-[88%_18%] blur-[1.2px] saturate-[0.65] contrast-[1.15]"
+            />
           </div>
-
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            {CATEGORIES.map((cat) => {
-              const isActive = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => {
-                    setActiveCategory(cat);
-                    setPlayingId(null);
-                  }}
-                  className={`relative pb-1 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors cursor-pointer ${
-                    isActive
-                      ? "text-[#eee9e0]"
-                      : "text-[#7c756b] hover:text-[#eee9e0]"
-                  }`}
-                >
-                  {cat}
-                  {isActive && (
-                    <motion.span
-                      layoutId="work-filter-underline"
-                      className="absolute inset-x-0 bottom-0 h-[1px] bg-[#b48b70]"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
+          {/* Soft warm top-left golden lens light flare */}
+          <div className="absolute -top-24 -left-16 h-80 w-96 rounded-full bg-[radial-gradient(ellipse_at_top_left,rgba(230,193,106,0.22)_0%,rgba(180,139,112,0.08)_42%,transparent_72%)] blur-2xl" />
+          {/* Soft bottom warm floor sheen */}
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-[radial-gradient(ellipse_60%_100%_at_50%_100%,rgba(230,193,106,0.09)_0%,transparent_72%)]" />
+          {/* Seamless dark obsidian scrim keeping typography razor-sharp */}
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,6,5,0.92)_0%,rgba(7,6,5,0.72)_42%,rgba(7,6,5,0.62)_68%,rgba(7,6,5,0.88)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,6,5,0.35)_0%,rgba(7,6,5,0.18)_45%,rgba(7,6,5,0.92)_100%)]" />
         </div>
 
+        <div className="relative z-10 mx-auto w-full max-w-[1460px] px-5 md:px-10 lg:px-14 pt-12 md:pt-14 pb-9 md:pb-11">
+          {/* Top Row: Display Title + Pill-Track Filter Bar */}
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <div className="flex items-center gap-3.5 mb-3">
+                <span className="h-px w-8 bg-[#e6c16a]" />
+                <span className="font-mono text-[10px] tracking-[0.28em] text-[#cbbca5] uppercase tabular-nums">
+                  {filtered.length} {filtered.length === 1 ? "Film" : "Films"}
+                </span>
+              </div>
+
+              <h2 className="font-serif text-[clamp(2.7rem,5.4vw,4.6rem)] font-normal leading-[1.0] tracking-[-0.02em] text-[#f3efe6]">
+                Selected{" "}
+                <span className="italic text-[#ecc874]">Work</span>
+              </h2>
+
+              {/* Delicate sweeping champagne-gold arc underline */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 360 18"
+                fill="none"
+                className="mt-2 w-[230px] sm:w-[300px] md:w-[340px] h-auto opacity-85"
+              >
+                <defs>
+                  <linearGradient id="workArc" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#e6c16a" stopOpacity="0.9" />
+                    <stop offset="55%" stopColor="#d4ae60" stopOpacity="0.55" />
+                    <stop offset="100%" stopColor="#e6c16a" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M2 15 Q 150 0, 358 10"
+                  stroke="url(#workArc)"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
+
+            {/* Unified Pill-Track Filter Bar with Vertical Dividers */}
+            <div
+              role="tablist"
+              aria-label="Filter films by category"
+              className="inline-flex flex-wrap sm:flex-nowrap items-center self-start lg:self-auto rounded-full border border-[#eee9e0]/18 bg-[#0b0a09]/80 p-1.5 backdrop-blur-sm"
+            >
+              {CATEGORIES.map((cat, idx) => {
+                const isActive = activeCategory === cat;
+                return (
+                  <div key={cat} className="flex items-center">
+                    {idx > 0 && (
+                      <span
+                        aria-hidden="true"
+                        className="hidden sm:block h-4 w-px bg-[#eee9e0]/16 mx-1"
+                      />
+                    )}
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => {
+                        setActiveCategory(cat);
+                        setPlayingId(null);
+                      }}
+                      className={`relative rounded-full px-4 sm:px-5 py-2 font-mono text-[10px] sm:text-[10.5px] uppercase tracking-[0.18em] transition-colors cursor-pointer whitespace-nowrap ${
+                        isActive
+                          ? "text-[#f2cf7e] font-medium"
+                          : "text-[#cfc8bc]/80 hover:text-[#f5f1e8]"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="work-filter-pill"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 32,
+                          }}
+                          className="absolute inset-0 rounded-full border border-[#e6c16a] bg-[#e6c16a]/[0.08] shadow-[0_0_16px_rgba(230,193,106,0.18)]"
+                        />
+                      )}
+                      <span className="relative z-10">{cat}</span>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 4-Column Monumental Metallic Serif Stats Strip */}
+          <div className="mt-10 md:mt-11 grid grid-cols-2 gap-y-7 gap-x-5 lg:grid-cols-4 lg:gap-0">
+            {SHOWCASE_STATS.map((stat, idx) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ delay: idx * 0.06, duration: 0.5 }}
+                className={`relative flex flex-col items-center text-center px-3 md:px-5 ${
+                  idx > 0 ? "lg:border-l lg:border-[#eee9e0]/18" : ""
+                }`}
+              >
+                <div className="relative inline-flex items-baseline">
+                  <span className="font-serif font-normal text-[clamp(2rem,3.4vw,3.1rem)] leading-[0.95] tracking-[-0.02em] bg-gradient-to-b from-[#f8f0e0] via-[#d7b97e] to-[#7d643d] bg-clip-text text-transparent tabular-nums">
+                    {stat.value}
+                  </span>
+                  {stat.sup && (
+                    <sup className="font-serif text-[clamp(0.85rem,1.35vw,1.2rem)] text-[#d8b878] -top-3 md:-top-4 ml-0.5">
+                      {stat.sup}
+                    </sup>
+                  )}
+                  {stat.suffix && (
+                    <span className="font-serif font-normal text-[clamp(1.2rem,2vw,1.75rem)] leading-none tracking-[-0.01em] bg-gradient-to-b from-[#f8f0e0] via-[#d7b97e] to-[#7d643d] bg-clip-text text-transparent">
+                      {stat.suffix}
+                    </span>
+                  )}
+                  {/* Subtle golden horizon shimmer under each number */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-1 inset-x-1 h-px bg-gradient-to-r from-transparent via-[#f2cf7e]/55 to-transparent"
+                  />
+                </div>
+
+                <p className="mt-3 font-mono text-[8.5px] md:text-[9px] tracking-[0.22em] text-[#e6c16a] uppercase">
+                  {stat.label}
+                </p>
+                <p className="mt-1 text-[11px] md:text-[11.5px] font-light text-[#a8a196]">
+                  {stat.note}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Film Gallery Container */}
+      <div className="mx-auto w-full max-w-[1460px] px-5 md:px-10 lg:px-14 pt-16 md:pt-24">
         {/* Dynamic asymmetric staggered gallery for all Drive films */}
         <div className="space-y-20 md:space-y-28 lg:space-y-32">
           {pairs.map((pair, rowIdx) => {
@@ -421,6 +574,59 @@ export function SelectedWork({ onOpenInquiry }: SelectedWorkProps) {
             );
           })}
         </div>
+
+        {/* Dedicated Grouped Series Showcase: White Coat Legends (1 lead + 2×2 episodes) */}
+        {wclFilms.length > 0 && (
+          <div className="mt-24 md:mt-32 border-t border-[#eee9e0]/12 pt-14 md:pt-20">
+            <div className="mb-12 md:mb-14 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="h-px w-7 bg-[#e6c16a]" />
+                  <p className="font-mono text-[10px] tracking-[0.26em] text-[#e6c16a] uppercase">
+                    Series Collection
+                  </p>
+                </div>
+                <h3 className="text-[clamp(1.9rem,3.6vw,3.1rem)] font-light leading-[1.05] tracking-[-0.03em] text-[#f3efe6]">
+                  White Coat{" "}
+                  <span className="font-serif italic font-normal text-[#f2cf7e]">
+                    Legends
+                  </span>
+                </h3>
+              </div>
+
+              <span className="font-mono text-[9.5px] tracking-[0.22em] text-[#7c756b] tabular-nums uppercase shrink-0">
+                {String(wclFilms.length).padStart(2, "0")} Films · 07 — 11
+              </span>
+            </div>
+
+            {wclLead && (
+              <div className="mb-14 md:mb-16">
+                <FilmCard
+                  project={wclLead}
+                  aspectClass="aspect-[16/9]"
+                  isPlaying={playingId === wclLead.id}
+                  onTogglePlay={handleTogglePlay}
+                  onOpenDetails={setSelectedFilm}
+                />
+              </div>
+            )}
+
+            {wclEpisodes.length > 0 && (
+              <div className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2">
+                {wclEpisodes.map((episode) => (
+                  <FilmCard
+                    key={episode.id}
+                    project={episode}
+                    aspectClass="aspect-[16/10]"
+                    isPlaying={playingId === episode.id}
+                    onTogglePlay={handleTogglePlay}
+                    onOpenDetails={setSelectedFilm}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Theater modal with embedded Google Drive video player */}
@@ -468,15 +674,6 @@ export function SelectedWork({ onOpenInquiry }: SelectedWorkProps) {
                     {selectedFilm.index} · {selectedFilm.categoryLabel} ·{" "}
                     {selectedFilm.year} · {selectedFilm.fileSize}
                   </p>
-                  <a
-                    href={selectedFilm.driveViewUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-[9px] tracking-[0.18em] text-[#b48b70] uppercase hover:text-[#eee9e0] transition-colors"
-                  >
-                    <span>Open on Drive</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
                 </div>
 
                 <h3 className="mt-2.5 text-3xl md:text-4xl font-medium tracking-[-0.03em] text-[#eee9e0]">

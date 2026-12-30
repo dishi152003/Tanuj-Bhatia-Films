@@ -77,6 +77,13 @@ const TEAM_MEMBERS: TeamMember[] = [
     photo: "/images/team/hrushika-wankar.png",
     objectPos: "object-[50%_15%]",
   },
+  {
+    id: "vedashree-adige",
+    index: "08",
+    name: "Vedashree Adige",
+    photo: "/images/team/vedashree-adige.png",
+    objectPos: "object-[50%_18%]",
+  },
 ];
 
 function ViewfinderBrackets({ className = "" }: { className?: string }) {
@@ -221,7 +228,7 @@ export function TeamSection() {
             </div>
           </motion.div>
 
-          {/* 02–07 — Balanced 3×2 Crew Contact Sheet */}
+          {/* 02–08 — Balanced Core Crew Contact Sheet */}
           <div className="mt-14 md:mt-20">
             <div className="mb-10 flex items-baseline justify-between gap-4">
               <p className="font-mono text-[10px] tracking-[0.26em] text-[#989186] uppercase">
@@ -232,7 +239,7 @@ export function TeamSection() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="flex flex-wrap justify-center gap-x-7 gap-y-12">
               {crew.map((member, offset) => {
                 const fullIdx = offset + 1;
                 return (
@@ -243,10 +250,10 @@ export function TeamSection() {
                     viewport={{ once: true, amount: 0.12 }}
                     transition={{
                       duration: 0.6,
-                      delay: (offset % 3) * 0.06,
+                      delay: (offset % 4) * 0.05,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="group"
+                    className="group w-full sm:w-[calc(50%-14px)] lg:w-[calc(25%-21px)]"
                   >
                     <button
                       type="button"

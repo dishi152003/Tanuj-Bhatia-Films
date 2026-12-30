@@ -4,16 +4,44 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
+const INTRO_STORAGE_KEY = "tbf-intro-played";
+let introHasPlayed = false;
+
+export function markIntroPlayed() {
+  introHasPlayed = true;
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
+  } catch {
+    // Ignore storage errors in restricted browsing modes
+  }
+}
+
+function shouldSkipIntro(): boolean {
+  if (introHasPlayed) return true;
+  if (typeof window === "undefined") return false;
+  if (window.location.hash) return true;
+  try {
+    return window.sessionStorage.getItem(INTRO_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function ClapperboardIntro() {
   const prefersReducedMotion = useReducedMotion();
-  const [visible, setVisible] = useState(true);
+  const [skipAnimation, setSkipAnimation] = useState(false);
+  const [visible, setVisible] = useState(() => !introHasPlayed);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      const t = setTimeout(() => setVisible(false), 0);
-      return () => clearTimeout(t);
+    if (prefersReducedMotion || shouldSkipIntro()) {
+      markIntroPlayed();
+      setSkipAnimation(true);
+      setVisible(false);
+      return;
     }
 
+    markIntroPlayed();
     const exitTimer = setTimeout(() => setVisible(false), 1800);
     return () => clearTimeout(exitTimer);
   }, [prefersReducedMotion]);
@@ -26,6 +54,8 @@ export function ClapperboardIntro() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [visible]);
+
+  if (skipAnimation) return null;
 
   return (
     <AnimatePresence>

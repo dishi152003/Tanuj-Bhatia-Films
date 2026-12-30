@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Clapperboard,
+  Handshake,
   Mail,
   Menu,
   PlayCircle,
@@ -14,6 +15,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { markIntroPlayed } from "./ClapperboardIntro";
 
 const NAV_LINKS = [
   { label: "Work", href: "/#work", Icon: Clapperboard },
@@ -21,6 +23,7 @@ const NAV_LINKS = [
   { label: "About", href: "/about", Icon: User },
   { label: "Team", href: "/team", Icon: Users },
   { label: "Services", href: "/services", Icon: Settings },
+  { label: "Clients", href: "/#clients", Icon: Handshake },
   { label: "Contact", href: "/#contact", Icon: Mail },
 ];
 
@@ -41,8 +44,8 @@ export function Navbar() {
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 text-[#f3efe6] ${
           scrolled
-            ? "bg-[#090807]/94 backdrop-blur-md border-b border-[#eee9e0]/10"
-            : "bg-gradient-to-b from-[#070605]/85 via-[#070605]/40 to-transparent"
+            ? "bg-[#090807]/96 backdrop-blur-md border-b border-[#d8ab5b]/28"
+            : "bg-[#090807]/84 backdrop-blur-md border-b border-[#d8ab5b]/22"
         }`}
       >
         <div className="mx-auto flex h-[74px] md:h-[88px] w-full max-w-[1480px] items-center justify-between px-5 md:px-10 lg:px-12">
@@ -80,11 +83,14 @@ export function Navbar() {
                   {idx > 0 && (
                     <span
                       aria-hidden="true"
-                      className="h-8 w-px bg-[#eee9e0]/18 mx-4 lg:mx-6"
+                      className="h-8 w-px bg-[#eee9e0]/18 mx-3 lg:mx-5"
                     />
                   )}
                   <Link
                     href={link.href}
+                    onClick={() => {
+                      if (link.href.includes("#")) markIntroPlayed();
+                    }}
                     className={`group flex flex-col items-center gap-1.5 font-mono text-[9.5px] tracking-[0.18em] uppercase transition-colors hover:text-[#e6c16a] whitespace-nowrap ${
                       isActive ? "text-[#e6c16a]" : "text-[#f3efe6]/85"
                     }`}
@@ -138,7 +144,10 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => {
+                    if (link.href.includes("#")) markIntroPlayed();
+                    setMenuOpen(false);
+                  }}
                   className="flex items-center gap-4 text-3xl font-light tracking-[-0.02em] hover:text-[#e6c16a] transition-colors"
                 >
                   <Icon strokeWidth={1.5} className="h-6 w-6 text-[#e6c16a]/85" />

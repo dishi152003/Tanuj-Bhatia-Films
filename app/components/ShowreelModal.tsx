@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { FILM_PROJECTS } from "../data/studio";
 
 interface ShowreelModalProps {
@@ -54,15 +54,6 @@ export function ShowreelModal({ open, onClose }: ShowreelModalProps) {
             </div>
 
             <div className="flex items-center gap-4 shrink-0">
-              <a
-                href={current.driveViewUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[9px] tracking-[0.18em] text-[#9a9389] uppercase hover:text-[#ece7df] transition-colors"
-              >
-                <span>Drive</span>
-                <ExternalLink className="h-3 w-3" />
-              </a>
               <button
                 onClick={onClose}
                 aria-label="Close showreel"

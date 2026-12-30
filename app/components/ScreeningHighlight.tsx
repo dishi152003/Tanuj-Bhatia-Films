@@ -7,7 +7,6 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
   Pause,
   Play,
 } from "lucide-react";
@@ -50,9 +49,6 @@ interface ScreeningPhoto {
   widthClass: string;
   objectPos?: string;
 }
-
-const SCREENING_FOLDER_URL =
-  "https://drive.google.com/drive/folders/1dknMuSDj2oLmjdGf-WmvH9vXKhac4J_B";
 
 const SCREENING_AWARDS = [
   {
@@ -325,16 +321,6 @@ export function ScreeningHighlight() {
               Bhatia.
             </p>
           </motion.div>
-
-          <a
-            href={SCREENING_FOLDER_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="group inline-flex self-start md:self-end items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-[#eee9e0]/75 uppercase border-b border-[#eee9e0]/25 pb-1.5 transition-colors hover:text-[#e6c16a] hover:border-[#e6c16a] shrink-0"
-          >
-            <span>Full Screening Gallery</span>
-            <ExternalLink className="h-3 w-3" />
-          </a>
         </div>
 
         {/* Bespoke Cinema Festival Laurel Wreaths */}
@@ -381,11 +367,6 @@ export function ScreeningHighlight() {
                 </>
               )}
             </button>
-
-            <span className="font-mono text-[10px] tracking-[0.18em] text-[#989186] tabular-nums">
-              {String(currentSlide + 1).padStart(2, "0")} /{" "}
-              {String(SCREENING_PHOTOS.length).padStart(2, "0")}
-            </span>
 
             <span className="hidden md:inline font-mono text-[9px] tracking-[0.18em] text-[#6d675e] uppercase">
               Hover to pause · Drag or scroll · Click to expand
