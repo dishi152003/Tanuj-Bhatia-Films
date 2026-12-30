@@ -201,11 +201,10 @@ export function ServicesSection({ onOpenInquiry }: ServicesSectionProps) {
             {HERO_FACTS.map((fact) => (
               <div
                 key={fact.label}
-                className={`group flex flex-col items-center justify-center px-6 py-8 md:py-11 text-center transition-transform duration-300 hover:scale-[1.015] ${
-                  fact.highlight
-                    ? "bg-[#ebd08b] text-[#11100e]"
-                    : "bg-[#f4f0e7] text-[#11100e]"
-                }`}
+                className={`group flex flex-col items-center justify-center px-6 py-8 md:py-11 text-center transition-transform duration-300 hover:scale-[1.015] ${fact.highlight
+                  ? "bg-[#ebd08b] text-[#11100e]"
+                  : "bg-[#f4f0e7] text-[#11100e]"
+                  }`}
               >
                 <p className="font-serif italic font-normal text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[1] tracking-[-0.02em] tabular-nums">
                   {fact.value}
@@ -258,11 +257,10 @@ export function ServicesSection({ onOpenInquiry }: ServicesSectionProps) {
                   }
                 }}
                 style={{ flexGrow: isActive ? 5.6 : 0.72, flexBasis: 0 }}
-                className={`group relative h-full min-w-[76px] overflow-hidden rounded-2xl border bg-[#12110f] cursor-pointer transition-[flex-grow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e6c16a] ${
-                  isActive
-                    ? "border-[#e6c16a]/55 shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
-                    : "border-[#eee9e0]/12 hover:border-[#e6c16a]/35"
-                }`}
+                className={`group relative h-full min-w-[76px] overflow-hidden rounded-2xl border bg-[#12110f] cursor-pointer transition-[flex-grow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e6c16a] ${isActive
+                  ? "border-[#e6c16a]/55 shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
+                  : "border-[#eee9e0]/12 hover:border-[#e6c16a]/35"
+                  }`}
               >
                 {/* Full-bleed film still backdrop */}
                 <Image
@@ -270,31 +268,27 @@ export function ServicesSection({ onOpenInquiry }: ServicesSectionProps) {
                   alt={visual.alt}
                   fill
                   sizes="(max-width: 1460px) 70vw, 960px"
-                  className={`object-cover object-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    visual.cropBars ? "scale-[1.34]" : ""
-                  } ${
-                    isActive
+                  className={`object-cover object-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${visual.cropBars ? "scale-[1.34]" : ""
+                    } ${isActive
                       ? "brightness-[0.72] saturate-[0.98]"
                       : "brightness-[0.34] saturate-[0.4] group-hover:brightness-[0.46] group-hover:saturate-[0.7]"
-                  }`}
+                    }`}
                 />
 
                 {/* Smooth dark scrims so typography stays razor-crisp */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
-                    isActive
-                      ? "bg-gradient-to-t from-[#080706]/96 via-[#080706]/68 to-[#080706]/32 opacity-100"
-                      : "bg-[#090807]/45 opacity-100"
-                  }`}
+                  className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${isActive
+                    ? "bg-gradient-to-t from-[#080706]/96 via-[#080706]/68 to-[#080706]/32 opacity-100"
+                    : "bg-[#090807]/45 opacity-100"
+                    }`}
                 />
 
                 {/* Subtle gold viewfinder corner ticks on active panel */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute inset-4 z-20 transition-opacity duration-500 ${
-                    isActive ? "opacity-100" : "opacity-0"
-                  }`}
+                  className={`pointer-events-none absolute inset-4 z-20 transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0"
+                    }`}
                 >
                   <span className="absolute top-0 left-0 h-3.5 w-3.5 border-t border-l border-[#e6c16a]/80" />
                   <span className="absolute top-0 right-0 h-3.5 w-3.5 border-t border-r border-[#e6c16a]/80" />
@@ -304,11 +298,10 @@ export function ServicesSection({ onOpenInquiry }: ServicesSectionProps) {
 
                 {/* COLLAPSED SPINE STATE */}
                 <div
-                  className={`absolute inset-0 z-10 flex flex-col items-center justify-between py-7 transition-opacity duration-300 ${
-                    isActive
-                      ? "opacity-0 pointer-events-none"
-                      : "opacity-100 delay-150"
-                  }`}
+                  className={`absolute inset-0 z-10 flex flex-col items-center justify-between py-7 transition-opacity duration-300 ${isActive
+                    ? "opacity-0 pointer-events-none"
+                    : "opacity-100 delay-150"
+                    }`}
                 >
                   <span className="font-mono text-[10px] tracking-[0.2em] text-[#e6c16a] tabular-nums">
                     {String(idx + 1).padStart(2, "0")}
@@ -329,11 +322,10 @@ export function ServicesSection({ onOpenInquiry }: ServicesSectionProps) {
 
                 {/* EXPANDED ACTIVE PANEL CONTENT */}
                 <div
-                  className={`absolute inset-0 z-20 flex flex-col justify-between p-9 xl:p-11 transition-all duration-400 ${
-                    isActive
-                      ? "opacity-100 translate-y-0 delay-200 pointer-events-auto"
-                      : "opacity-0 translate-y-3 pointer-events-none"
-                  }`}
+                  className={`absolute inset-0 z-20 flex flex-col justify-between p-9 xl:p-11 transition-all duration-400 ${isActive
+                    ? "opacity-100 translate-y-0 delay-200 pointer-events-auto"
+                    : "opacity-0 translate-y-3 pointer-events-none"
+                    }`}
                 >
                   {/* Top metadata row */}
                   <div className="flex items-center justify-between gap-4">
@@ -456,11 +448,10 @@ export function ServicesSection({ onOpenInquiry }: ServicesSectionProps) {
             return (
               <div
                 key={service.title}
-                className={`rounded-2xl border overflow-hidden transition-colors ${
-                  isOpen
-                    ? "border-[#e6c16a]/40 bg-[#12110f]"
-                    : "border-[#eee9e0]/12 bg-[#0f0e0c]"
-                }`}
+                className={`rounded-2xl border overflow-hidden transition-colors ${isOpen
+                  ? "border-[#e6c16a]/40 bg-[#12110f]"
+                  : "border-[#eee9e0]/12 bg-[#0f0e0c]"
+                  }`}
               >
                 <button
                   type="button"
@@ -470,9 +461,8 @@ export function ServicesSection({ onOpenInquiry }: ServicesSectionProps) {
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <span
-                      className={`mt-1 font-mono text-[10px] tabular-nums ${
-                        isOpen ? "text-[#e6c16a]" : "text-[#7c756b]"
-                      }`}
+                      className={`mt-1 font-mono text-[10px] tabular-nums ${isOpen ? "text-[#e6c16a]" : "text-[#7c756b]"
+                        }`}
                     >
                       {String(idx + 1).padStart(2, "0")}
                     </span>
@@ -486,9 +476,8 @@ export function ServicesSection({ onOpenInquiry }: ServicesSectionProps) {
                     </div>
                   </div>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#e6c16a] transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
+                    className={`h-4 w-4 shrink-0 text-[#e6c16a] transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 
@@ -508,9 +497,8 @@ export function ServicesSection({ onOpenInquiry }: ServicesSectionProps) {
                             alt={visual.alt}
                             fill
                             sizes="100vw"
-                            className={`object-cover ${
-                              visual.cropBars ? "scale-[1.34]" : ""
-                            }`}
+                            className={`object-cover ${visual.cropBars ? "scale-[1.34]" : ""
+                              }`}
                           />
                           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12110f] via-transparent to-black/30" />
                           <span className="absolute top-3.5 left-3.5 rounded-full border border-[#e6c16a]/50 bg-[#0b0b0a]/75 px-2.5 py-1 font-mono text-[8px] tracking-[0.18em] text-[#e6c16a] uppercase">

@@ -30,19 +30,13 @@ function shouldSkipIntro(): boolean {
 
 export function ClapperboardIntro() {
   const prefersReducedMotion = useReducedMotion();
-  const [skipAnimation, setSkipAnimation] = useState(false);
   const [visible, setVisible] = useState(() => !introHasPlayed);
 
   useEffect(() => {
-    if (prefersReducedMotion || shouldSkipIntro()) {
-      markIntroPlayed();
-      setSkipAnimation(true);
-      setVisible(false);
-      return;
-    }
-
+    const shouldSkip = Boolean(prefersReducedMotion) || shouldSkipIntro();
     markIntroPlayed();
-    const exitTimer = setTimeout(() => setVisible(false), 1800);
+    // Defer hiding into a timer callback so setState never runs synchronously inside the effect body
+    const exitTimer = setTimeout(() => setVisible(false), shouldSkip ? 0 : 1800);
     return () => clearTimeout(exitTimer);
   }, [prefersReducedMotion]);
 
@@ -54,8 +48,6 @@ export function ClapperboardIntro() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [visible]);
-
-  if (skipAnimation) return null;
 
   return (
     <AnimatePresence>

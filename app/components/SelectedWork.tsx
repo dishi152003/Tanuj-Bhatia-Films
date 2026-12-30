@@ -104,9 +104,8 @@ function FilmCard({
         {/* Outer viewfinder brackets */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute -inset-2 z-30 transition-opacity duration-200 ${
-            isActive ? "opacity-100" : "opacity-0"
-          }`}
+          className={`pointer-events-none absolute -inset-2 z-30 transition-opacity duration-200 ${isActive ? "opacity-100" : "opacity-0"
+            }`}
         >
           <span className="absolute top-0 left-0 h-3 w-3 border-t border-l border-[#eee9e0]/80" />
           <span className="absolute top-0 right-0 h-3 w-3 border-t border-r border-[#eee9e0]/80" />
@@ -176,9 +175,8 @@ function FilmCard({
                 >
                   <span
                     style={{ top: `${scrubY * 100}%` }}
-                    className={`absolute -translate-y-1/2 whitespace-nowrap font-mono text-[8px] font-medium tracking-[0.2em] uppercase text-[#f3efe6] drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] ${
-                      labelAlignLeft ? "right-2.5" : "left-2.5"
-                    }`}
+                    className={`absolute -translate-y-1/2 whitespace-nowrap font-mono text-[8px] font-medium tracking-[0.2em] uppercase text-[#f3efe6] drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] ${labelAlignLeft ? "right-2.5" : "left-2.5"
+                      }`}
                   >
                     PLAY FILM
                   </span>
@@ -191,33 +189,28 @@ function FilmCard({
                 className="pointer-events-none absolute inset-2.5 md:inset-3 z-20"
               >
                 <span
-                  className={`absolute top-0 left-0 h-3 w-3 border-t border-l transition-colors duration-150 ${
-                    isActive ? "border-[#eb2f59]" : "border-white/80"
-                  }`}
+                  className={`absolute top-0 left-0 h-3 w-3 border-t border-l transition-colors duration-150 ${isActive ? "border-[#eb2f59]" : "border-white/80"
+                    }`}
                 />
                 <span
-                  className={`absolute top-0 right-0 h-3 w-3 border-t border-r transition-colors duration-150 ${
-                    isActive ? "border-[#eb2f59]" : "border-white/80"
-                  }`}
+                  className={`absolute top-0 right-0 h-3 w-3 border-t border-r transition-colors duration-150 ${isActive ? "border-[#eb2f59]" : "border-white/80"
+                    }`}
                 />
                 <span
-                  className={`absolute bottom-0 left-0 h-3 w-3 border-b border-l transition-colors duration-150 ${
-                    isActive ? "border-[#eb2f59]" : "border-white/80"
-                  }`}
+                  className={`absolute bottom-0 left-0 h-3 w-3 border-b border-l transition-colors duration-150 ${isActive ? "border-[#eb2f59]" : "border-white/80"
+                    }`}
                 />
                 <span
-                  className={`absolute bottom-0 right-0 h-3 w-3 border-b border-r transition-colors duration-150 ${
-                    isActive ? "border-[#eb2f59]" : "border-white/80"
-                  }`}
+                  className={`absolute bottom-0 right-0 h-3 w-3 border-b border-r transition-colors duration-150 ${isActive ? "border-[#eb2f59]" : "border-white/80"
+                    }`}
                 />
               </div>
 
               {/* Top-left: • STBY / • READY */}
               <div className="pointer-events-none absolute top-4 left-4 md:top-5 md:left-5 z-30 flex items-center gap-1.5 font-mono text-[8px] md:text-[9px] tracking-[0.18em] text-white uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
                 <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    isActive ? "bg-[#eb2f59] animate-pulse" : "bg-[#e04632]"
-                  }`}
+                  className={`h-1.5 w-1.5 rounded-full ${isActive ? "bg-[#eb2f59] animate-pulse" : "bg-[#e04632]"
+                    }`}
                 />
                 <span>{isActive ? "PLAY" : "STBY"}</span>
               </div>
@@ -410,11 +403,10 @@ export function SelectedWork({ onOpenInquiry }: SelectedWorkProps) {
                         setActiveCategory(cat);
                         setPlayingId(null);
                       }}
-                      className={`relative rounded-full px-4 sm:px-5 py-2 font-mono text-[10px] sm:text-[10.5px] uppercase tracking-[0.18em] transition-colors cursor-pointer whitespace-nowrap ${
-                        isActive
+                      className={`relative rounded-full px-4 sm:px-5 py-2 font-mono text-[10px] sm:text-[10.5px] uppercase tracking-[0.18em] transition-colors cursor-pointer whitespace-nowrap ${isActive
                           ? "text-[#f2cf7e] font-medium"
                           : "text-[#cfc8bc]/80 hover:text-[#f5f1e8]"
-                      }`}
+                        }`}
                     >
                       {isActive && (
                         <motion.span
@@ -444,9 +436,8 @@ export function SelectedWork({ onOpenInquiry }: SelectedWorkProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ delay: idx * 0.06, duration: 0.5 }}
-                className={`relative flex flex-col items-center text-center px-3 md:px-5 ${
-                  idx > 0 ? "lg:border-l lg:border-[#eee9e0]/18" : ""
-                }`}
+                className={`relative flex flex-col items-center text-center px-3 md:px-5 ${idx > 0 ? "lg:border-l lg:border-[#eee9e0]/18" : ""
+                  }`}
               >
                 <div className="relative inline-flex items-baseline">
                   <span className="font-serif font-normal text-[clamp(2rem,3.4vw,3.1rem)] leading-[0.95] tracking-[-0.02em] bg-gradient-to-b from-[#f8f0e0] via-[#d7b97e] to-[#7d643d] bg-clip-text text-transparent tabular-nums">

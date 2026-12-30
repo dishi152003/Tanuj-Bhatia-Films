@@ -111,7 +111,8 @@ const RECOGNITION = [
   },
 ];
 
-export function StudioManifesto({ onOpenInquiry }: StudioManifestoProps) {
+export function StudioManifesto(_props: StudioManifestoProps) {
+  void _props;
   const prefersReducedMotion = useReducedMotion();
   const [slideIdx, setSlideIdx] = useState(0);
 
